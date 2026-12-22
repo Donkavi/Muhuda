@@ -1,6 +1,6 @@
 "use client";
 import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** Video only loads when the visitor has not asked for reduced motion or reduced data. */
@@ -14,7 +14,8 @@ const subscribe = (cb: () => void) => {
   return () => mq.removeEventListener("change", cb);
 };
 
-export function HeroVideo() {
+/** The hero backdrop: `children` is the still photo, the video fades in over it. The button stays outside the media layer, which becomes its own stacking context when dimmed or scrolled. */
+export function HeroVideo({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLVideoElement>(null);
   const allowed = useSyncExternalStore(subscribe, allowsVideo, () => false);
   const [visible, setVisible] = useState(false);
@@ -32,10 +33,11 @@ export function HeroVideo() {
     return () => io.disconnect();
   }, [allowed, paused]);
 
-  if (!allowed) return null;
   return (
     <>
-      <video
+      <div data-media className="sky-dim absolute inset-0">
+        {children}
+        {allowed && <video
         ref={ref}
         muted
         loop
@@ -49,15 +51,16 @@ export function HeroVideo() {
       >
         <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 640px) and (orientation: portrait)" />
         <source src="/videos/hero.mp4" type="video/mp4" />
-      </video>
-      <button
+      </video>}
+      </div>
+      {allowed && <button
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? "Play background video" : "Pause background video"}
         className="absolute top-24 right-[var(--gutter)] z-20 grid size-11 place-items-center rounded-full bg-ocean/40 text-foam transition-colors hover:bg-ocean"
       >
         {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
-      </button>
+      </button>}
     </>
   );
 }

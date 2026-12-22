@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Yaldevi } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { PageTransition } from "@/components/layout/PageTransition";
-import { JsonLd } from "@/components/ui/JsonLd";
 import { images } from "@/data/images";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -26,17 +22,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#073B4C" };
 
+/** Shared by the public site and the admin area. The public chrome is in SiteShell. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${yaldevi.variable} antialiased`} data-scroll-behavior="smooth">
-      <body>
-        <noscript><style>{".tide{clip-path:none!important}.tide-inner{transform:none!important}.swell-l{opacity:1!important}"}</style></noscript>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:bg-foam focus:px-4 focus:py-2 focus:text-ocean">Skip to content</a>
-        <Navbar />
-        <PageTransition>{children}</PageTransition>
-        <Footer />
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: site.fullName, url: site.url, description: site.description, logo: `${site.url}/icon.svg` }} />
-      </body>
+    <html lang="en" className={`${archivo.variable} ${yaldevi.variable} antialiased`} suppressHydrationWarning data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }

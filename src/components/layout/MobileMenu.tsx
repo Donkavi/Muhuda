@@ -5,9 +5,11 @@ import Link from "next/link";
 import { Dialog } from "radix-ui";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { SkyButton } from "@/components/shore/SkyButton";
+import { SoundButton } from "@/components/shore/SoundButton";
 import { ButtonLink } from "@/components/ui/Button";
 import { Waterline } from "@/components/ui/Waterline";
-import { mainNav } from "@/data/site";
+import { mainNav, quizLink, trainerLink } from "@/data/site";
 
 export function MobileMenu({ isActive }: { isActive: (href: string) => boolean }) {
   const [open, setOpen] = useState(false);
@@ -45,13 +47,13 @@ export function MobileMenu({ isActive }: { isActive: (href: string) => boolean }
                 </div>
                 <nav aria-label="Mobile" className="wrap flex flex-1 flex-col justify-center py-6">
                   <ul>
-                    {mainNav.map((item, i) => (
+                    {[...mainNav, quizLink, trainerLink].map((item, i) => (
                       <motion.li key={item.href} initial={{ x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.6, ease: [0.22, 0.8, 0.24, 1] }}>
                         <Link
                           href={item.href}
                           onClick={close}
                           aria-current={isActive(item.href) ? "page" : undefined}
-                          className="display block py-2 text-[clamp(2.3rem,11.5vw,4.5rem)] uppercase transition-[font-stretch,color] duration-500 [font-stretch:72%] hover:[font-stretch:110%] aria-[current=page]:text-sunset aria-[current=page]:[font-stretch:110%]"
+                          className="display block py-1.5 text-[clamp(2rem,min(10.4vw,6.4svh),4.2rem)] uppercase transition-[font-stretch,color] duration-500 [font-stretch:72%] [word-spacing:0.14em] hover:[font-stretch:110%] aria-[current=page]:text-sunset aria-[current=page]:[font-stretch:110%]"
                         >
                           {item.label}
                         </Link>
@@ -61,9 +63,10 @@ export function MobileMenu({ isActive }: { isActive: (href: string) => boolean }
                 </nav>
                 <div className="relative bg-ocean">
                   <div className="wrap relative z-10 pt-4 pb-24">
+                    <div className="mb-4 flex flex-wrap gap-2"><SoundButton label /><SkyButton label /></div>
                     <ButtonLink href="/booking" onClick={close} className="w-full">Book now</ButtonLink>
                   </div>
-                  <Waterline className="text-teal" />
+                  <Waterline className="text-accent" />
                 </div>
               </motion.div>
             </Dialog.Content>

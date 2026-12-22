@@ -12,7 +12,7 @@ export function GalleryBrowser({ groups }: { groups: GalleryGroup[] }) {
     <div>
       <div role="group" aria-label="Filter photos" className="wrap mb-10 flex flex-wrap gap-2">
         {groups.map((g, i) => (
-          <button key={g.label} type="button" aria-pressed={i === active} onClick={() => setActive(i)} className={cn("min-h-11 rounded-full px-5 font-bold transition-colors", i === active ? "bg-ocean text-foam" : "bg-sand text-ocean hover:bg-ocean/15")}>{g.label}</button>
+          <button key={g.label} type="button" aria-pressed={i === active} onClick={() => setActive(i)} className={cn("min-h-11 rounded-full px-5 font-bold transition-colors", i === active ? "bg-ink text-paper" : "bg-sand text-ink hover:bg-ink/15")}>{g.label}</button>
         ))}
       </div>
       <PhotoWall key={active} photos={groups[active].photos} />

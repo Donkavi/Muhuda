@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { getLesson } from "@/data/lessons";
 import { getLocation } from "@/data/locations";
+import { priceOf } from "@/lib/settings/shared";
 
 export const TIME_SLOTS = [
   { value: "sunrise", label: "Sunrise", detail: "around 6:00" },
@@ -38,9 +39,11 @@ export const bookingSchema = z
 
 export type BookingInput = z.infer<typeof bookingSchema>;
 
-export function estimate(lessonSlug: string, participants: number) {
+export function estimate(lessonSlug: string, participants: number, prices: Record<string, number>) {
   const lesson = getLesson(lessonSlug);
-  return lesson ? { amount: lesson.price.amount * participants, isSample: lesson.price.isSample } : null;
+  if (!lesson) return null;
+  const price = priceOf(lesson, prices);
+  return { amount: price.amount * participants, isSample: price.isSample };
 }
 
 export const contactSchema = z.object({

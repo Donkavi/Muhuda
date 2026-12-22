@@ -25,14 +25,14 @@ export function LocationsSection() {
       <div className="wrap">
         <AnimatePresence mode="wait">
           <motion.div key={coast} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-            <Swell className="text-[clamp(1.9rem,10.2vw,2.75rem)] sm:text-[clamp(2.75rem,9.4vw,9rem)] text-ocean" lines={[{ text: "DISCOVER THE", width: 66 }, { text: coast === "south" ? "SOUTH COAST." : "EAST COAST.", width: 104 }]} />
+            <Swell className="text-[clamp(1.9rem,10.2vw,2.75rem)] sm:text-[clamp(2.75rem,9.4vw,9rem)] text-ink" lines={[{ text: "DISCOVER THE", width: 66 }, { text: coast === "south" ? "SOUTH COAST." : "EAST COAST.", width: 104 }]} />
           </motion.div>
         </AnimatePresence>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <div className="max-w-[48ch]">
             <div role="group" aria-label="Choose a coast" className="flex gap-7">
               {(Object.keys(coasts) as Coast[]).map((c) => (
-                <button key={c} type="button" aria-pressed={coast === c} onClick={() => { setCoast(c); track.current?.scrollTo({ left: 0 }); }} className={cn("relative py-2 text-xl font-bold transition-colors", coast === c ? "text-ocean" : "text-ocean/70 hover:text-ocean")}>
+                <button key={c} type="button" aria-pressed={coast === c} onClick={() => { setCoast(c); track.current?.scrollTo({ left: 0 }); }} className={cn("relative py-2 text-xl font-bold transition-colors", coast === c ? "text-ink" : "text-ink/70 hover:text-ink")}>
                   {coasts[c].name}
                   {coast === c && <motion.span layoutId="coast-line" className="absolute inset-x-0 bottom-0 h-1 rounded-full bg-sunset" />}
                 </button>
@@ -42,7 +42,7 @@ export function LocationsSection() {
           </div>
           <div className="hidden gap-3 sm:flex">
             {[{ d: -1, l: "Previous locations", I: ArrowLeft }, { d: 1, l: "Next locations", I: ArrowRight }].map(({ d, l, I }) => (
-              <button key={l} type="button" onClick={() => scrollBy(d)} aria-label={l} className="btn grid size-14 place-items-center rounded-full bg-ocean text-foam [--fill:var(--color-teal)]"><I className="size-6" aria-hidden /></button>
+              <button key={l} type="button" onClick={() => scrollBy(d)} aria-label={l} className="btn grid size-14 place-items-center rounded-full bg-ink text-paper [--fill:var(--color-accent)]"><I className="size-6" aria-hidden /></button>
             ))}
           </div>
         </div>
@@ -72,8 +72,9 @@ export function LocationsSection() {
           </motion.li>
         ))}
       </ul>
-      <div className="wrap mt-10">
-        <ButtonLink href="/locations" variant="ocean">Explore all surf locations</ButtonLink>
+      <div className="wrap mt-10 flex flex-wrap gap-3">
+        <ButtonLink href="/find-my-wave">Find my wave in four questions</ButtonLink>
+        <ButtonLink href="/locations" variant="outline" className="text-ink">Explore all surf locations</ButtonLink>
       </div>
     </section>
   );

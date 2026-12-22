@@ -9,11 +9,12 @@ import { Photo } from "@/components/ui/Photo";
 import { Swell } from "@/components/ui/Swell";
 import { Waterline } from "@/components/ui/Waterline";
 import type { SiteImage } from "@/types";
+import { HeroSwell } from "@/components/surf/HeroSwell";
 import { HeroVideo } from "./HeroVideo";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export function Hero({ poster }: { poster: SiteImage }) {
+export function Hero({ poster, live }: { poster: SiteImage; /** Show today's swell. */ live: boolean }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -32,11 +33,11 @@ export function Hero({ poster }: { poster: SiteImage }) {
 
   return (
     <section ref={root} className="relative flex h-svh max-h-[70rem] min-h-[40rem] flex-col justify-end overflow-hidden bg-ocean text-foam">
-      <div data-media className="absolute inset-0">
+      <HeroVideo>
         <Photo image={poster} sizes="100vw" preload alt="" />
-        <HeroVideo />
-      </div>
+      </HeroVideo>
       <div className="absolute inset-0 bg-gradient-to-t from-ocean/80 via-ocean/45 to-ocean/35" />
+      <div className="sky-glow" />
 
       <div data-copy className="wrap relative z-10 pb-[clamp(5.5rem,11vw,10rem)]">
         <p className="mb-4 text-base font-semibold tracking-[0.06em] sm:text-lg">SRI LANKA | INDIAN OCEAN</p>
@@ -59,16 +60,17 @@ export function Hero({ poster }: { poster: SiteImage }) {
               <ButtonLink href="/lessons">Explore surf lessons</ButtonLink>
               <ButtonLink href="/locations" variant="outline">Discover locations</ButtonLink>
             </div>
+            {live && <HeroSwell />}
           </motion.div>
         </div>
       </div>
 
-      <a data-cue href="#story" aria-label="Scroll to our story" className="absolute bottom-3 left-1/2 z-20 -ml-7 hidden size-14 place-items-center text-ocean sm:grid">
+      <a data-cue href="#story" aria-label="Scroll to our story" className="absolute bottom-3 left-1/2 z-20 -ml-7 hidden size-14 place-items-center text-ink sm:grid">
         <svg viewBox="0 0 40 34" className="cue w-9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
           {[6, 16, 26].map((y) => <path key={y} d={`M4 ${y}c5.3 0 5.3 5 10.7 5s5.3-5 10.6-5 5.3 5 10.7 5`} />)}
         </svg>
       </a>
-      <Waterline className="z-10 text-foam" />
+      <Waterline className="hero-sea z-10 h-[clamp(3.75rem,10vw,9.5rem)] text-paper" />
     </section>
   );
 }

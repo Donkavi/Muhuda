@@ -15,15 +15,15 @@ export function LessonCard({ lesson, className, aspect = "aspect-[4/3]", sizes, 
         </div>
       </ImageReveal>
       <div className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-[1fr_auto]">
-        <h3 className="title text-[clamp(1.6rem,2.4vw,2.1rem)] text-ocean">{lesson.name}</h3>
-        <p className="flex items-center gap-2 self-center text-lg font-bold text-ocean">
+        <h3 className="title text-[clamp(1.6rem,2.4vw,2.1rem)] text-ink">{lesson.name}</h3>
+        <p className="flex items-center gap-2 self-center text-lg font-bold text-ink">
           From {money(lesson.price.amount)} {lesson.price.isSample && <SampleTag>Sample price</SampleTag>}
         </p>
         <p className="max-w-[46ch] sm:col-span-2">{lesson.summary}</p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:col-span-2">
-          <span className="flex items-center gap-2.5 text-teal"><LevelWaves levels={lesson.levels} /><span className="text-char">{lesson.levelLabel}</span></span>
+          <span className="flex items-center gap-2.5 text-accent"><LevelWaves levels={lesson.levels} /><span className="text-char">{lesson.levelLabel}</span></span>
           <span>{lesson.duration}</span>
-          <Link href={`/lessons/${lesson.slug}`} className="font-bold text-teal after:absolute after:inset-0 sm:ml-auto">
+          <Link href={`/lessons/${lesson.slug}`} className="font-bold text-accent after:absolute after:inset-0 sm:ml-auto">
             <span className="wave-link">Explore experience<span className="sr-only">: {lesson.name}</span></span>
           </Link>
         </div>

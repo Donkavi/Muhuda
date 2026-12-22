@@ -16,7 +16,7 @@ export function Introduction() {
       </figure>
       <div className="flex flex-col justify-between gap-14 lg:col-span-6 lg:py-6">
         <div>
-          <Swell className="text-[clamp(2.75rem,6.6vw,6.25rem)] text-ocean" lines={[{ text: "MORE THAN", width: 66 }, { text: "JUST", width: 125 }, { text: "SURFING.", width: 92 }]} />
+          <Swell className="text-[clamp(2.75rem,6.6vw,6.25rem)] text-ink" lines={[{ text: "MORE THAN", width: 66 }, { text: "JUST", width: 125 }, { text: "SURFING.", width: 92 }]} />
           <p className="mt-8 max-w-[34ch] text-2xl leading-normal">
             Experience the rhythm of the ocean, discover incredible waves, and become part of Sri Lanka&rsquo;s unique surf culture.
           </p>
@@ -27,7 +27,7 @@ export function Introduction() {
             <Photo image={images.boardsPalm} sizes="12rem" />
           </ImageReveal>
           <p className="max-w-[24ch]">
-            <span lang="si" className="block text-4xl leading-tight font-bold text-teal">{site.sinhala}</span>
+            <span lang="si" className="block text-4xl leading-tight font-bold text-accent">{site.sinhala}</span>
             <span className="mt-1 block"><strong>Muhuda</strong> is Sinhala for the sea. Say it moo-hoo-da.</span>
           </p>
         </div>

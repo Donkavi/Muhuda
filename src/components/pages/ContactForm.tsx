@@ -25,7 +25,7 @@ export function ContactForm() {
   if (sent) {
     return (
       <div role="status" className="bg-sand p-8">
-        <h2 className="title text-3xl text-ocean">Message sent</h2>
+        <h2 className="title text-3xl text-ink">Message sent</h2>
         <p className="mt-3 text-xl">Thank you. We&rsquo;ll reply to the email address you gave us.</p>
         <Button variant="ocean" className="mt-6" onClick={() => setSent(false)}>Send another message</Button>
       </div>

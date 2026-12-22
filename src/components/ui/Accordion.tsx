@@ -4,11 +4,11 @@ import { Accordion as Radix } from "radix-ui";
 
 export function Accordion({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <Radix.Root type="single" collapsible className="border-t-2 border-ocean">
+    <Radix.Root type="single" collapsible className="border-t-2 border-ink">
       {items.map((item) => (
-        <Radix.Item key={item.q} value={item.q} className="border-b border-ocean/25">
+        <Radix.Item key={item.q} value={item.q} className="border-b border-ink/25">
           <Radix.Header>
-            <Radix.Trigger className="group flex w-full items-center justify-between gap-6 py-5 text-left text-xl leading-snug font-bold text-ocean transition-colors hover:text-teal">
+            <Radix.Trigger className="group flex w-full items-center justify-between gap-6 py-5 text-left text-xl leading-snug font-bold text-ink transition-colors hover:text-accent">
               {item.q}
               <Plus aria-hidden className="size-6 shrink-0 transition-transform duration-500 ease-swell group-data-[state=open]:rotate-[135deg]" />
             </Radix.Trigger>

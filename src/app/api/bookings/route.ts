@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { bookingSchema } from "@/lib/bookings/schema";
-import { requestBooking } from "@/lib/bookings/service";
+import { BookingProblem, requestBooking } from "@/lib/bookings/service";
 import { todayInSriLanka } from "@/lib/utils";
 import { tooMany } from "@/lib/rate-limit";
 
@@ -13,9 +13,10 @@ export async function POST(request: Request) {
   if (parsed.data.date <= todayInSriLanka()) return NextResponse.json({ error: "Choose a date from tomorrow onwards.", issues: [{ path: "date", message: "Choose a date from tomorrow onwards" }] }, { status: 400 });
 
   try {
-    const { reference, status, estimate } = await requestBooking(parsed.data);
-    return NextResponse.json({ reference, status, estimate }, { status: 201 });
+    const { reference, status, estimate, token } = await requestBooking(parsed.data);
+    return NextResponse.json({ reference, status, estimate, token }, { status: 201 });
   } catch (error) {
+    if (error instanceof BookingProblem) return NextResponse.json({ error: `${error.message}.`, issues: error.field ? [{ path: error.field, message: error.message }] : [] }, { status: 400 });
     console.error("Booking request could not be saved", error);
     return NextResponse.json({ error: "Your request was not saved. Try again in a moment, or message us on WhatsApp." }, { status: 503 });
   }

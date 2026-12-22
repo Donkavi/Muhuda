@@ -5,6 +5,9 @@ import { images } from "./images";
  * Seasons and conditions are general guidance and change year to year.
  * Edit seasonMonths, seasonLabel, seasonNote and conditions here and the whole site follows,
  * including the map and the month picker.
+ *
+ * `faces` and `sheltered` feed the live surf verdict (src/lib/surf/verdict.ts). They are estimates from the map:
+ * have an instructor who knows each beach check them.
  */
 const SOUTH = [11, 12, 1, 2, 3, 4];
 const EAST = [5, 6, 7, 8, 9];
@@ -16,7 +19,7 @@ export const coasts: Record<Coast, { name: string; season: string; months: numbe
 
 export const locations: SurfLocation[] = [
   {
-    slug: "weligama", name: "Weligama", coast: "south", coords: { lat: 5.9715, lng: 80.4285 },
+    slug: "weligama", name: "Weligama", coast: "south", coords: { lat: 5.9715, lng: 80.4285 }, faces: 190, sheltered: true,
     tagline: "The bay where Sri Lanka learns to surf",
     summary: "A wide, sandy bay with soft rolling waves. The most forgiving place on the island to stand up for the first time.",
     intro: [
@@ -38,7 +41,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.weligamaTwoSurfers, images.weligamaFloating, images.weligamaFlag, images.weligamaShore, images.weligamaIslet, images.weligamaBoatSunset],
   },
   {
-    slug: "mirissa", name: "Mirissa", coast: "south", coords: { lat: 5.9445, lng: 80.459 },
+    slug: "mirissa", name: "Mirissa", coast: "south", coords: { lat: 5.9445, lng: 80.459 }, faces: 200, sheltered: false,
     tagline: "Palms, a small bay and a playful right",
     summary: "A postcard beach with a short, fun right-hander breaking over rock and reef at its western end.",
     intro: [
@@ -60,7 +63,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.mirissaBeach, images.mirissaPalms, images.mirissaDawn, images.mirissaSunset, images.mirissaHill, images.mirissaDusk],
   },
   {
-    slug: "ahangama", name: "Ahangama", coast: "south", coords: { lat: 5.971, lng: 80.364 },
+    slug: "ahangama", name: "Ahangama", coast: "south", coords: { lat: 5.971, lng: 80.364 }, faces: 205, sheltered: false,
     tagline: "Reef peaks by day, golden palms by evening",
     summary: "A relaxed surf town with several breaks close together, including the well-known peak at Kabalana.",
     intro: [
@@ -82,7 +85,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.ahangamaRide, images.ahangamaSunsetRide, images.ahangamaBeach, images.ahangamaLesson, images.ahangamaKickout, images.ahangamaRedSky],
   },
   {
-    slug: "midigama", name: "Midigama", coast: "south", coords: { lat: 5.9632, lng: 80.3885 },
+    slug: "midigama", name: "Midigama", coast: "south", coords: { lat: 5.9632, lng: 80.3885 }, faces: 195, sheltered: false,
     tagline: "A small village with serious waves",
     summary: "Home to Lazy Left, Lazy Right and the heavier Rams. A favourite with surfers who already know what they want.",
     intro: [
@@ -105,7 +108,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.galleLineup, images.streetBoards, images.boardsRow],
   },
   {
-    slug: "hiriketiya", name: "Hiriketiya", coast: "south", coords: { lat: 5.9628, lng: 80.707 },
+    slug: "hiriketiya", name: "Hiriketiya", coast: "south", coords: { lat: 5.9628, lng: 80.707 }, faces: 180, sheltered: false,
     tagline: "A horseshoe bay wrapped in jungle",
     summary: "A tiny, sheltered bay with something for everyone: gentle waves in the middle, a left along the rocks.",
     intro: [
@@ -127,7 +130,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.hiriketiyaHead, images.hiriketiyaTop, images.hiriketiyaForest],
   },
   {
-    slug: "unawatuna", name: "Unawatuna", coast: "south", coords: { lat: 6.0082, lng: 80.2444 },
+    slug: "unawatuna", name: "Unawatuna", coast: "south", coords: { lat: 6.0082, lng: 80.2444 }, faces: 240, sheltered: true,
     tagline: "A gentle bay a few minutes from Galle Fort",
     summary: "Best known for swimming. On the right swell there are small, easy waves and calm water for first paddles.",
     intro: [
@@ -149,7 +152,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.unawatunaDawn, images.unawatunaLeap, images.unawatunaSunset],
   },
   {
-    slug: "hikkaduwa", name: "Hikkaduwa", coast: "south", coords: { lat: 6.1347, lng: 80.0997 },
+    slug: "hikkaduwa", name: "Hikkaduwa", coast: "south", coords: { lat: 6.1347, lng: 80.0997 }, faces: 245, sheltered: false,
     tagline: "The original surf town",
     summary: "One of the first places travellers surfed in Sri Lanka, with reef breaks, sandy stretches and a lively beach road.",
     intro: [
@@ -171,7 +174,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.hikkaduwaHammock, images.busSouthCoast],
   },
   {
-    slug: "arugam-bay", name: "Arugam Bay", coast: "east", coords: { lat: 6.8405, lng: 81.8365 },
+    slug: "arugam-bay", name: "Arugam Bay", coast: "east", coords: { lat: 6.8405, lng: 81.8365 }, faces: 110, sheltered: false,
     tagline: "The long right that made the east famous",
     summary: "Sri Lanka's best-known surf destination. A long right-hand point for experienced surfers and a softer inside for learners.",
     intro: [
@@ -193,7 +196,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.arugamWalk, images.arugamPalms, images.arugamNets, images.arugamDogs, images.arugamBayBeach],
   },
   {
-    slug: "pottuvil", name: "Pottuvil", coast: "east", coords: { lat: 6.8915, lng: 81.8446 },
+    slug: "pottuvil", name: "Pottuvil", coast: "east", coords: { lat: 6.8915, lng: 81.8446 }, faces: 90, sheltered: false,
     tagline: "A long right beside empty dunes",
     summary: "A quiet point north of Arugam Bay where rights run along the sand beneath low dunes.",
     intro: [
@@ -215,7 +218,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.eastPoint, images.eastCove],
   },
   {
-    slug: "whiskey-point", name: "Whiskey Point", coast: "east", coords: { lat: 6.9051, lng: 81.8453 },
+    slug: "whiskey-point", name: "Whiskey Point", coast: "east", coords: { lat: 6.9051, lng: 81.8453 }, faces: 90, sheltered: false,
     tagline: "The east coast's friendliest learner wave",
     summary: "A mellow right over sand with a relaxed beach behind it. Our first choice for beginners on the east.",
     intro: [
@@ -237,7 +240,7 @@ export const locations: SurfLocation[] = [
     gallery: [images.whiskeyPoint2, images.whiskeyPoint3],
   },
   {
-    slug: "peanut-farm", name: "Peanut Farm", coast: "east", coords: { lat: 6.7964, lng: 81.821 },
+    slug: "peanut-farm", name: "Peanut Farm", coast: "east", coords: { lat: 6.7964, lng: 81.821 }, faces: 105, sheltered: false,
     tagline: "Two waves and nobody in a hurry",
     summary: "A quiet cove south of Arugam Bay with a faster outside point and a gentler wave on the inside.",
     intro: [

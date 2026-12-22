@@ -1,6 +1,6 @@
 /**
- * Business details. Everything set to null is still to be supplied by the business.
- * The site shows a clear "to be added" note in place of each missing detail.
+ * Business details. Contact and social links are filled in from the admin area (Website), which overrides
+ * the values here. While something is missing, the site shows a clear "to be added" note in its place.
  */
 export const site = {
   name: "Muhuda",
@@ -24,17 +24,16 @@ export const site = {
 };
 
 /** Without a business number this opens WhatsApp with the message ready and lets the sender pick a chat. */
-export function whatsappLink(message: string) {
+export function whatsappLink(message: string, number: string | null) {
   const text = encodeURIComponent(message);
-  return site.contact.whatsapp
-    ? `https://wa.me/${site.contact.whatsapp}?text=${text}`
-    : `https://wa.me/?text=${text}`;
+  return number ? `https://wa.me/${number}?text=${text}` : `https://wa.me/?text=${text}`;
 }
 
 /** Without a business profile this opens the public Sri Lankan surf hashtag. */
-export const instagram = site.social.instagram
-  ? { href: site.social.instagram, label: "Follow us on Instagram" }
-  : { href: "https://www.instagram.com/explore/tags/surfsrilanka/", label: "See #surfsrilanka on Instagram" };
+export const instagramLink = (profile: string | null) =>
+  profile
+    ? { href: profile, label: "Follow us on Instagram" }
+    : { href: "https://www.instagram.com/explore/tags/surfsrilanka/", label: "See #surfsrilanka on Instagram" };
 
 export const mainNav = [
   { href: "/", label: "Home" },
@@ -44,3 +43,6 @@ export const mainNav = [
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];
+
+export const quizLink = { href: "/find-my-wave", label: "Find my wave" };
+export const trainerLink = { href: "/pop-up-trainer", label: "Pop-up trainer" };

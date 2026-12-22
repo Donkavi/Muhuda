@@ -11,7 +11,7 @@ export function Photo({ image, sizes, className, preload, alt }: { image: SiteIm
       fill
       sizes={sizes}
       quality={70}
-      placeholder="blur"
+      placeholder={image.src.blurDataURL ? "blur" : "empty"}
       preload={preload}
       fetchPriority={preload ? "high" : undefined}
       className={cn("object-cover", className)}

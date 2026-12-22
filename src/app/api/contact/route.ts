@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getRepository } from "@/lib/bookings/repository";
 import { contactSchema } from "@/lib/bookings/schema";
@@ -9,7 +10,7 @@ export async function POST(request: Request) {
   if (!parsed.success || parsed.data.website) return NextResponse.json({ error: "Check the form and try again." }, { status: 400 });
   try {
     const { name, email, message } = parsed.data;
-    await getRepository().saveMessage({ name, email, message, createdAt: new Date().toISOString() });
+    await getRepository().saveMessage({ id: randomUUID(), done: false, name, email, message, createdAt: new Date().toISOString() });
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("Contact message could not be saved", error);

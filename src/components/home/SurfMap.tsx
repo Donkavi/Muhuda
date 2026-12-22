@@ -46,7 +46,7 @@ export function SurfMap({ focus, className }: { focus?: string; className?: stri
       const geo = island.default as GeoJSON.Feature;
       // Shallow water bands, then the land itself.
       for (const [weight, opacity] of [[64, 0.1], [38, 0.14], [18, 0.2]]) L.geoJSON(geo, { interactive: false, style: { color: "#7fc4c6", weight, opacity, fill: false } }).addTo(m);
-      L.geoJSON(geo, { interactive: false, style: { color: "#faf9f5", weight: 2, fillColor: "#f2e8d5", fillOpacity: 1 } }).addTo(m);
+      L.geoJSON(geo, { interactive: false, style: { className: "land", weight: 2, fillOpacity: 1 } }).addTo(m);
 
       for (const loc of locations) {
         const icon = L.divIcon({ className: "", iconSize: [44, 44], html: `<span class="pin ${LABEL[loc.slug] ?? ""}"><i></i><b>${loc.name}</b></span>` });
@@ -134,26 +134,26 @@ export function SurfMap({ focus, className }: { focus?: string; className?: stri
       <div className="grid lg:grid-cols-[1fr_24rem]">
         <div className="relative">
           <div ref={el} role="region" aria-label="Map of surf spots in Sri Lanka" className="surf-map isolate h-[min(74svh,30rem)] w-full sm:h-[min(78svh,42rem)]" />
-          <div role="group" aria-label="Map view" className="absolute top-3 right-3 z-10 flex overflow-hidden rounded-sm bg-foam text-base font-bold text-ocean">
+          <div role="group" aria-label="Map view" className="absolute top-3 right-3 z-10 flex overflow-hidden rounded-sm bg-paper text-base font-bold text-ink">
             {(["island", "south", "east"] as View[]).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v); if (v === "island") setSelected(null); }} className={cn("min-h-11 px-3.5 transition-colors", view === v ? "bg-ocean text-foam" : "hover:bg-sand")}>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v); if (v === "island") setSelected(null); }} className={cn("min-h-11 px-3.5 transition-colors", view === v ? "bg-ink text-paper" : "hover:bg-sand")}>
                 {v === "island" ? "Island" : v === "south" ? "South" : "East"}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="relative min-h-[27rem] overflow-hidden bg-foam text-char">
+        <div className="relative min-h-[27rem] overflow-hidden bg-paper text-char">
           <AnimatePresence mode="wait" initial={false}>
             {selected ? (
               <motion.div key={selected.slug} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 0.8, 0.24, 1] }}>
                 <div className="relative aspect-[16/10] bg-blue"><Photo image={selected.hero} sizes="(max-width: 1024px) 92vw, 24rem" /></div>
                 <div className="p-6">
-                  <h3 className="title text-3xl text-ocean">{selected.name}</h3>
+                  <h3 className="title text-3xl text-ink">{selected.name}</h3>
                   {selected.heroNote && <p className="mt-1 text-[0.9375rem]">Photo: {placeLabel(selected.hero)}</p>}
                   <p className="mt-2.5 leading-normal">{selected.summary}</p>
-                  <p className="mt-3 flex items-center gap-3 text-teal"><LevelWaves levels={selected.levels} /><span className="text-char">{selected.levelLabel}</span></p>
-                  <div className="mt-4 flex items-center justify-between gap-4 font-bold text-teal">
+                  <p className="mt-3 flex items-center gap-3 text-accent"><LevelWaves levels={selected.levels} /><span className="text-char">{selected.levelLabel}</span></p>
+                  <div className="mt-4 flex items-center justify-between gap-4 font-bold text-accent">
                     {focus === selected.slug ? <Link href={`/booking?location=${selected.slug}`} className="wave-link">Book here</Link> : <Link href={`/locations/${selected.slug}`} className="wave-link">Explore {selected.name}</Link>}
                     <button type="button" onClick={() => setSelected(null)} className="py-1 text-char">All spots</button>
                   </div>
@@ -163,14 +163,14 @@ export function SurfMap({ focus, className }: { focus?: string; className?: stri
               <motion.div key="list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="grid grid-cols-2 gap-x-6 gap-y-6 p-6 lg:grid-cols-1">
                 {(Object.keys(coasts) as Coast[]).map((c) => (
                   <div key={c}>
-                    <h3 className="text-lg font-bold text-ocean">{coasts[c].name}</h3>
+                    <h3 className="text-lg font-bold text-ink">{coasts[c].name}</h3>
                     <ul className="mt-1">
                       {locations.filter((l) => l.coast === c).map((loc) => {
                         const on = month !== null && loc.seasonMonths.includes(month);
                         return (
                           <li key={loc.slug}>
                             <button type="button" onClick={() => choose(loc)} className="group flex min-h-10 w-full items-center gap-3 text-left">
-                              <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full transition-colors", on ? "bg-sunset" : "bg-ocean/25")} />
+                              <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full transition-colors", on ? "bg-sunset" : "bg-ink/25")} />
                               <span className="wave-link">{loc.name}</span>
                               {on && <span className="sr-only">, in season</span>}
                             </button>

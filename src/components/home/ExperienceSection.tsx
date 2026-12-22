@@ -67,7 +67,7 @@ export function ExperienceSection({ scenes }: { scenes: Scene[] }) {
           </div>
         ))}
         <div className="absolute inset-0 bg-ocean/20" />
-        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgb(7_59_76/0.72),rgb(7_59_76/0.3)_55%,transparent_80%)]" />
+        <div className="absolute inset-0 bg-linear-100 from-ocean/72 via-ocean/30 via-55% to-transparent to-80%" />
         <div className="wrap absolute inset-0 flex flex-col justify-between gap-6 pt-28 pb-12 sm:pb-16">
           <Swell className="text-[clamp(2rem,10.2vw,2.5rem)] sm:text-[clamp(2.5rem,min(8.6vw,14svh),8.4rem)]" lines={[{ text: "NOT JUST A LESSON.", width: 66 }, { text: "A WHOLE", width: 96 }, { text: "EXPERIENCE.", width: 112 }]} />
           <div className="flex items-end justify-between gap-8">

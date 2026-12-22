@@ -5,7 +5,8 @@ import { ImageReveal } from "@/components/ui/ImageReveal";
 import { Photo } from "@/components/ui/Photo";
 import { Swell } from "@/components/ui/Swell";
 import { images } from "@/data/images";
-import { instagram } from "@/data/site";
+import { instagramLink } from "@/data/site";
+import { getSettings } from "@/lib/settings/server";
 import { cn } from "@/lib/utils";
 
 const tiles = [
@@ -18,11 +19,12 @@ const tiles = [
   { image: images.hiriketiyaBay, className: "col-span-2 row-span-2 lg:col-span-12 lg:row-span-3" },
 ];
 
-export function Gallery() {
+export async function Gallery() {
+  const instagram = instagramLink((await getSettings()).social.instagram);
   return (
     <section aria-label="Gallery" className="pb-[clamp(5rem,10vw,10rem)]">
       <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-6">
-        <Swell className="text-[clamp(2.75rem,8.2vw,7.5rem)] text-ocean" lines={[{ text: "SALT, SAND,", width: 70 }, { text: "REPEAT.", width: 118 }]} />
+        <Swell className="text-[clamp(2.75rem,8.2vw,7.5rem)] text-ink" lines={[{ text: "SALT, SAND,", width: 70 }, { text: "REPEAT.", width: 118 }]} />
         <ButtonAnchor href={instagram.href} variant="ocean"><InstagramIcon />{instagram.label}</ButtonAnchor>
       </div>
       <div className="grid grid-flow-dense auto-rows-[7rem] grid-cols-2 gap-2 px-2 sm:auto-rows-[9rem] lg:auto-rows-[8.5rem] lg:grid-cols-12 lg:gap-3 lg:px-3">

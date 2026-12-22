@@ -1,7 +1,10 @@
+"use client";
+import { useSite } from "@/components/SiteProvider";
 import { SampleTag } from "@/components/ui/SampleTag";
 import { getLesson } from "@/data/lessons";
 import { getLocation } from "@/data/locations";
 import { estimate, TIME_SLOTS } from "@/lib/bookings/schema";
+import { priceOf } from "@/lib/settings/shared";
 import { formatDate, money } from "@/lib/utils";
 
 export interface SummaryValues { location: string; lesson: string; date: string; time: string; participants: number }
@@ -17,7 +20,8 @@ export function summaryRows(v: SummaryValues) {
 }
 
 export function BookingSummary({ values }: { values: SummaryValues }) {
-  const price = estimate(values.lesson, values.participants);
+  const { prices } = useSite();
+  const price = estimate(values.lesson, values.participants, prices);
   const lesson = getLesson(values.lesson);
   return (
     <div>
@@ -30,7 +34,7 @@ export function BookingSummary({ values }: { values: SummaryValues }) {
         {price && lesson ? (
           <>
             <p className="title mt-1 text-4xl">{money(price.amount)}</p>
-            <p className="mt-1 text-base">{money(lesson.price.amount)} x {values.participants} {values.participants === 1 ? "person" : "people"}</p>
+            <p className="mt-1 text-base">{money(priceOf(lesson, prices).amount)} x {values.participants} {values.participants === 1 ? "person" : "people"}</p>
             {price.isSample && <p className="mt-3"><SampleTag>Based on sample prices</SampleTag></p>}
           </>
         ) : <p className="mt-1">Choose a lesson to see a price.</p>}

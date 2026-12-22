@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary: "bg-sunset text-ocean [--fill:#fff]",
-  ocean: "bg-ocean text-foam [--fill:var(--color-teal)]",
+  ocean: "bg-ink text-paper [--fill:var(--color-accent)]",
   light: "bg-foam text-ocean [--fill:var(--color-sunset)]",
   outline: "text-current ring-2 ring-inset ring-current [--fill:var(--color-teal)] hover:text-foam hover:ring-teal focus-visible:text-foam",
 };

@@ -5,12 +5,13 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { Waterline } from "@/components/ui/Waterline";
 import { lessons } from "@/data/lessons";
 import { locations } from "@/data/locations";
-import { instagram, mainNav, site, whatsappLink } from "@/data/site";
+import { instagramLink, mainNav, quizLink, site, trainerLink, whatsappLink } from "@/data/site";
+import { getSettings } from "@/lib/settings/server";
 
 const linkClass = "wave-link inline-block py-1";
 
-export function Footer() {
-  const { contact, social } = site;
+export async function Footer() {
+  const { contact, social } = await getSettings();
   return (
     <footer className="relative mt-[clamp(2.5rem,7vw,6.5rem)] bg-ocean text-foam">
       <Waterline className="top-auto bottom-full text-ocean" />
@@ -24,7 +25,7 @@ export function Footer() {
         <nav aria-label="Pages">
           <h2 className="mb-3 text-lg font-bold">Explore</h2>
           <ul>
-            {[...mainNav, { href: "/instructors", label: "Instructors" }, { href: "/booking", label: "Book a lesson" }].map((i) => (
+            {[...mainNav, { href: "/instructors", label: "Instructors" }, quizLink, trainerLink, { href: "/booking", label: "Book a lesson" }].map((i) => (
               <li key={i.href}><Link className={linkClass} href={i.href}>{i.label}</Link></li>
             ))}
           </ul>
@@ -40,8 +41,8 @@ export function Footer() {
         <div>
           <h2 className="mb-3 text-lg font-bold">Contact</h2>
           <ul className="space-y-2">
-            <li><a className="inline-flex items-center gap-2.5 py-1" href={whatsappLink("Hi Muhuda, I'd like to ask about surf lessons.")} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span className="wave-link">WhatsApp</span></a></li>
-            <li><a className="inline-flex items-center gap-2.5 py-1" href={instagram.href} target="_blank" rel="noopener noreferrer"><InstagramIcon /><span className="wave-link">Instagram</span></a></li>
+            <li><a className="inline-flex items-center gap-2.5 py-1" href={whatsappLink("Hi Muhuda, I'd like to ask about surf lessons.", contact.whatsapp)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span className="wave-link">WhatsApp</span></a></li>
+            <li><a className="inline-flex items-center gap-2.5 py-1" href={instagramLink(social.instagram).href} target="_blank" rel="noopener noreferrer"><InstagramIcon /><span className="wave-link">Instagram</span></a></li>
             <li className="flex items-center gap-2.5 py-1"><FacebookIcon />{social.facebook ? <a className="wave-link" href={social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a> : <>Facebook <SampleTag>To be added</SampleTag></>}</li>
             <li className="py-1">{contact.email ? <a className="wave-link" href={`mailto:${contact.email}`}>{contact.email}</a> : <>Email <SampleTag>To be added</SampleTag></>}</li>
           </ul>
